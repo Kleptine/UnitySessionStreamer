@@ -204,6 +204,9 @@ namespace Core.Streaming
         /// </summary>
         private IEnumerator Start()
         {
+            // Enable warning/error logging for WebRTC native libraries. 
+            WebRTC.ConfigureNativeLogging(true, NativeLoggingSeverity.Warning);
+            
             // The WHIP stream url to connect to. Metadata is encoded as query parameters.
             string url = hostUrl + "/whip?session_id=" + Uri.EscapeDataString(sessionId) + "&project_id=" + Uri.EscapeDataString(projectId);
 
