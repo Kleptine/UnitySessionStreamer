@@ -14,6 +14,13 @@ This package can be installed either by using Unity's instructions for "[Install
 
 Note: This package includes a patched version of the Unity WebRTC package. 
 
+### Unity 7 patches to the WebRTC package
+
+`com.unity.webrtc-patched` carries two patches for the CoreCLR runtime of Unity 7. Reapply both after each update of the package.
+
+1. `Batch` in `Runtime/Scripts/Context.cs` writes the native `BatchData` layout itself: an `int32` track count, then a pointer to the track array. CoreCLR refuses to marshal the `IntPtr[]` field of `BatchData`.
+2. Every native callback delegate is held in a `static readonly` field beside its method, and the registration calls pass that field. CoreCLR collects a delegate that only native code references.
+
 ---
 
 ## Usage
