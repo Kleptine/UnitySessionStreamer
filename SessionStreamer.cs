@@ -56,6 +56,7 @@ namespace Core.Streaming
 
         // WebRTC state
         private MediaStream videoStream;
+        private VideoStreamTrack videoStreamTrack;
         private AudioStreamTrack audioStreamTrack;
         private RTCPeerConnection pc;
         private RTCDataChannel generalDataChannel;
@@ -358,7 +359,7 @@ namespace Core.Streaming
                     $"(SessionStreamer) Adding video track. Captured resolution: [{capturedScreenSize}] => Sent resolution: [{sessionScreenSize}]");
 
                 // Graphics.Blit is necessary to avoid a default vertical flip. I'm not sure why that's the default.
-                VideoStreamTrack videoStreamTrack = new(sessionScreenTexture, Graphics.Blit);
+                videoStreamTrack = new(sessionScreenTexture, Graphics.Blit);
 
                 RTCRtpSender videoTrackSender = pc.AddTrack(videoStreamTrack);
                 var codecPreference = RTCRtpSender.GetCapabilities(TrackKind.Video).codecs;
@@ -1005,6 +1006,9 @@ namespace Core.Streaming
             pc?.Close();
             pc?.Dispose();
             pc = null;
+
+            videoStreamTrack?.Dispose();
+            videoStreamTrack = null;
 
             if (capturedScreenTexture)
             {
