@@ -414,6 +414,8 @@ namespace Unity.WebRTC
             return self;
         }
 
+        static readonly DelegateNativeOnIceCandidate s_pcOnIceCandidate = PCOnIceCandidate;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnIceCandidate))]
         static void PCOnIceCandidate(IntPtr ptr, string sdp, string sdpMid, int sdpMlineIndex)
         {
@@ -433,6 +435,8 @@ namespace Unity.WebRTC
             });
         }
 
+        static readonly DelegateNativeOnIceConnectionChange s_pcOnIceConnectionChange = PCOnIceConnectionChange;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnIceConnectionChange))]
         static void PCOnIceConnectionChange(IntPtr ptr, RTCIceConnectionState state)
         {
@@ -444,6 +448,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeOnConnectionStateChange s_pcOnConnectionStateChange = PCOnConnectionStateChange;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnConnectionStateChange))]
         static void PCOnConnectionStateChange(IntPtr ptr, RTCPeerConnectionState state)
@@ -457,6 +463,8 @@ namespace Unity.WebRTC
             });
         }
 
+        static readonly DelegateNativeOnIceGatheringChange s_pcOnIceGatheringChange = PCOnIceGatheringChange;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnIceGatheringChange))]
         static void PCOnIceGatheringChange(IntPtr ptr, RTCIceGatheringState state)
         {
@@ -468,6 +476,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeOnNegotiationNeeded s_pcOnNegotiationNeeded = PCOnNegotiationNeeded;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnNegotiationNeeded))]
         static void PCOnNegotiationNeeded(IntPtr ptr)
@@ -481,6 +491,8 @@ namespace Unity.WebRTC
             });
         }
 
+        static readonly DelegateNativeOnDataChannel s_pcOnDataChannel = PCOnDataChannel;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnDataChannel))]
         static void PCOnDataChannel(IntPtr ptr, IntPtr ptrChannel)
         {
@@ -492,6 +504,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeOnTrack s_pcOnTrack = PCOnTrack;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnTrack))]
         static void PCOnTrack(IntPtr ptr, IntPtr transceiver)
@@ -506,6 +520,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeOnRemoveTrack s_pcOnRemoveTrack = PCOnRemoveTrack;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnRemoveTrack))]
         static void PCOnRemoveTrack(IntPtr ptr, IntPtr receiverPtr)
@@ -644,14 +660,14 @@ namespace Unity.WebRTC
 
         void InitCallback()
         {
-            NativeMethods.PeerConnectionRegisterIceConnectionChange(self, PCOnIceConnectionChange);
-            NativeMethods.PeerConnectionRegisterConnectionStateChange(self, PCOnConnectionStateChange);
-            NativeMethods.PeerConnectionRegisterIceGatheringChange(self, PCOnIceGatheringChange);
-            NativeMethods.PeerConnectionRegisterOnIceCandidate(self, PCOnIceCandidate);
-            NativeMethods.PeerConnectionRegisterOnDataChannel(self, PCOnDataChannel);
-            NativeMethods.PeerConnectionRegisterOnRenegotiationNeeded(self, PCOnNegotiationNeeded);
-            NativeMethods.PeerConnectionRegisterOnTrack(self, PCOnTrack);
-            NativeMethods.PeerConnectionRegisterOnRemoveTrack(self, PCOnRemoveTrack);
+            NativeMethods.PeerConnectionRegisterIceConnectionChange(self, s_pcOnIceConnectionChange);
+            NativeMethods.PeerConnectionRegisterConnectionStateChange(self, s_pcOnConnectionStateChange);
+            NativeMethods.PeerConnectionRegisterIceGatheringChange(self, s_pcOnIceGatheringChange);
+            NativeMethods.PeerConnectionRegisterOnIceCandidate(self, s_pcOnIceCandidate);
+            NativeMethods.PeerConnectionRegisterOnDataChannel(self, s_pcOnDataChannel);
+            NativeMethods.PeerConnectionRegisterOnRenegotiationNeeded(self, s_pcOnNegotiationNeeded);
+            NativeMethods.PeerConnectionRegisterOnTrack(self, s_pcOnTrack);
+            NativeMethods.PeerConnectionRegisterOnRemoveTrack(self, s_pcOnRemoveTrack);
         }
 
         /// <summary>

@@ -231,9 +231,11 @@ namespace Unity.WebRTC
         {
             WebRTC.Table.Add(self, this);
             WebRTC.Context.RegisterMediaStreamObserver(this);
-            WebRTC.Context.MediaStreamRegisterOnAddTrack(this, MediaStreamOnAddTrack);
-            WebRTC.Context.MediaStreamRegisterOnRemoveTrack(this, MediaStreamOnRemoveTrack);
+            WebRTC.Context.MediaStreamRegisterOnAddTrack(this, s_mediaStreamOnAddTrack);
+            WebRTC.Context.MediaStreamRegisterOnRemoveTrack(this, s_mediaStreamOnRemoveTrack);
         }
+
+        static readonly DelegateNativeMediaStreamOnAddTrack s_mediaStreamOnAddTrack = MediaStreamOnAddTrack;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeMediaStreamOnAddTrack))]
         static void MediaStreamOnAddTrack(IntPtr ptr, IntPtr ptrTrack)
@@ -249,6 +251,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeMediaStreamOnRemoveTrack s_mediaStreamOnRemoveTrack = MediaStreamOnRemoveTrack;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeMediaStreamOnRemoveTrack))]
         static void MediaStreamOnRemoveTrack(IntPtr ptr, IntPtr ptrTrack)

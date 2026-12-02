@@ -751,12 +751,12 @@ namespace Unity.WebRTC
             if (s_context != null)
                 throw new InvalidOperationException("Already initialized WebRTC.");
 
-            NativeMethods.RegisterDebugLog(DebugLog, enableNativeLog, nativeLoggingSeverity);
-            NativeMethods.StatsCollectorRegisterCallback(OnCollectStatsCallback);
-            NativeMethods.CreateSessionDescriptionObserverRegisterCallback(OnCreateSessionDescription);
-            NativeMethods.SetLocalDescriptionObserverRegisterCallback(OnSetLocalDescription);
-            NativeMethods.SetRemoteDescriptionObserverRegisterCallback(OnSetRemoteDescription);
-            NativeMethods.SetTransformedFrameRegisterCallback(OnSetTransformedFrame);
+            NativeMethods.RegisterDebugLog(s_debugLog, enableNativeLog, nativeLoggingSeverity);
+            NativeMethods.StatsCollectorRegisterCallback(s_onCollectStatsCallback);
+            NativeMethods.CreateSessionDescriptionObserverRegisterCallback(s_onCreateSessionDescription);
+            NativeMethods.SetLocalDescriptionObserverRegisterCallback(s_onSetLocalDescription);
+            NativeMethods.SetRemoteDescriptionObserverRegisterCallback(s_onSetRemoteDescription);
+            NativeMethods.SetTransformedFrameRegisterCallback(s_onSetTransformedFrame);
 #if UNITY_IOS && !UNITY_EDITOR
             NativeMethods.RegisterRenderingWebRTCPlugin();
 #endif
@@ -891,7 +891,7 @@ namespace Unity.WebRTC
         {
             if (enableNativeLogging)
             {
-                NativeMethods.RegisterDebugLog(DebugLog, enableNativeLogging, nativeLoggingSeverity);
+                NativeMethods.RegisterDebugLog(s_debugLog, enableNativeLogging, nativeLoggingSeverity);
             }
             else
             {
@@ -1238,6 +1238,8 @@ namespace Unity.WebRTC
             }
         }
 
+        static readonly DelegateDebugLog s_debugLog = DebugLog;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateDebugLog))]
         static void DebugLog(string str, NativeLoggingSeverity loggingSeverity)
         {
@@ -1259,6 +1261,8 @@ namespace Unity.WebRTC
             Logger.LogFormat(logType, "{0}", str);
         }
 
+        static readonly DelegateSetLocalDescription s_onSetLocalDescription = OnSetLocalDescription;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateSetLocalDescription))]
         static void OnSetLocalDescription(IntPtr ptr, IntPtr ptrObserver, RTCErrorType type, string message)
         {
@@ -1276,6 +1280,8 @@ namespace Unity.WebRTC
             });
         }
 
+        static readonly DelegateSetRemoteDescription s_onSetRemoteDescription = OnSetRemoteDescription;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateSetRemoteDescription))]
         static void OnSetRemoteDescription(IntPtr ptr, IntPtr ptrObserver, RTCErrorType type, string message)
         {
@@ -1292,6 +1298,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeCreateSessionDesc s_onCreateSessionDescription = OnCreateSessionDescription;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeCreateSessionDesc))]
         static void OnCreateSessionDescription(IntPtr ptr, IntPtr ptrObserver, RTCSdpType type, string sdp, RTCErrorType errorType, string message)
@@ -1311,6 +1319,8 @@ namespace Unity.WebRTC
         }
 
 
+        static readonly DelegateCollectStats s_onCollectStatsCallback = OnCollectStatsCallback;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateCollectStats))]
         static void OnCollectStatsCallback(IntPtr ptr, IntPtr ptrCallback, IntPtr ptrReport)
         {
@@ -1328,6 +1338,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateTransformedFrame s_onSetTransformedFrame = OnSetTransformedFrame;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateTransformedFrame))]
         static void OnSetTransformedFrame(IntPtr ptr, IntPtr frame)

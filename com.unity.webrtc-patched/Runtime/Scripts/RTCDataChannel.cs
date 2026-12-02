@@ -741,6 +741,8 @@ namespace Unity.WebRTC
         /// </example>
         public RTCDataChannelState ReadyState => NativeMethods.DataChannelGetReadyState(GetSelfOrThrow());
 
+        static readonly DelegateNativeOnMessage s_dataChannelNativeOnMessage = DataChannelNativeOnMessage;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnMessage))]
         static void DataChannelNativeOnMessage(IntPtr ptr, byte[] msg, int size)
         {
@@ -752,6 +754,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeOnOpen s_dataChannelNativeOnOpen = DataChannelNativeOnOpen;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnOpen))]
         static void DataChannelNativeOnOpen(IntPtr ptr)
@@ -765,6 +769,8 @@ namespace Unity.WebRTC
             });
         }
 
+        static readonly DelegateNativeOnClose s_dataChannelNativeOnClose = DataChannelNativeOnClose;
+
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnClose))]
         static void DataChannelNativeOnClose(IntPtr ptr)
         {
@@ -776,6 +782,8 @@ namespace Unity.WebRTC
                 }
             });
         }
+
+        static readonly DelegateNativeOnError s_dataChannelNativeOnError = DataChannelNativeOnError;
 
         [AOT.MonoPInvokeCallback(typeof(DelegateNativeOnError))]
         static void DataChannelNativeOnError(IntPtr ptr, RTCErrorType errorType, byte[] message, int size)
@@ -794,10 +802,10 @@ namespace Unity.WebRTC
             : base(ptr)
         {
             WebRTC.Table.Add(self, this);
-            WebRTC.Context.DataChannelRegisterOnMessage(self, DataChannelNativeOnMessage);
-            WebRTC.Context.DataChannelRegisterOnOpen(self, DataChannelNativeOnOpen);
-            WebRTC.Context.DataChannelRegisterOnClose(self, DataChannelNativeOnClose);
-            WebRTC.Context.DataChannelRegisterOnError(self, DataChannelNativeOnError);
+            WebRTC.Context.DataChannelRegisterOnMessage(self, s_dataChannelNativeOnMessage);
+            WebRTC.Context.DataChannelRegisterOnOpen(self, s_dataChannelNativeOnOpen);
+            WebRTC.Context.DataChannelRegisterOnClose(self, s_dataChannelNativeOnClose);
+            WebRTC.Context.DataChannelRegisterOnError(self, s_dataChannelNativeOnError);
         }
 
         /// <summary>
