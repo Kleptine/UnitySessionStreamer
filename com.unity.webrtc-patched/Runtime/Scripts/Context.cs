@@ -98,21 +98,28 @@ namespace Unity.WebRTC
             data.tracksCount = 0;
             data.tracks = new IntPtr[totalCapacity];
 
-            int size = Marshal.SizeOf(typeof(BatchData)) +
-                       Marshal.SizeOf(typeof(IntPtr)) * data.tracks.Length;
+            int size = 2 * IntPtr.Size + IntPtr.Size * data.tracks.Length;
 
             if (ptr == IntPtr.Zero)
                 ptr = Marshal.AllocHGlobal(size);
             else
                 ptr = Marshal.ReAllocHGlobal(ptr, (IntPtr)size);
-            Marshal.StructureToPtr(data, ptr, false);
+            WriteToNative();
+        }
+
+        void WriteToNative()
+        {
+            IntPtr tracksPtr = ptr + 2 * IntPtr.Size;
+            Marshal.WriteInt32(ptr, data.tracksCount);
+            Marshal.WriteIntPtr(ptr, IntPtr.Size, tracksPtr);
+            Marshal.Copy(data.tracks, 0, tracksPtr, data.tracksCount);
         }
 
         public void Submit(bool flush = false)
         {
             if (flush == false)
             {
-                Marshal.StructureToPtr(data, ptr, false);
+                WriteToNative();
                 WebRTC.Context.BatchUpdate(ptr);
             }
             else
